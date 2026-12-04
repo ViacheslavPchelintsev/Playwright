@@ -5,6 +5,16 @@ export class Registration extends HomePage {
     super(page);
   }
 
+  get nameFieldSignIn() {
+    return this.page.locator("#signinEmail");
+  }
+  get PasswordFieldSignIn() {
+    return this.page.locator("#signinPassword");
+  }
+  get loginButton() {
+    return this.page.locator(".modal-footer .btn-primary");
+  }
+
   get nameField() {
     return this.page.locator("#signupName");
   }

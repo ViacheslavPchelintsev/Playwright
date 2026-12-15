@@ -1,0 +1,27 @@
+name: "Git Actions"
+
+run-name: "Git Actions"
+
+on:
+  workflow_dispatch:
+      push:
+       branches:
+        - lesson-31
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npx playwright test
